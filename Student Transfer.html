@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Transfer Planning Tool — Ilia State University</title>
+    <style>
+        /* ─── ISU Color Palette ─────────────────────────────── */
+        :root {
+            --wine:        #7B1C2E;
+            --wine-dark:   #5A1221;
+            --wine-light:  #9E2540;
+            --wine-faint:  #f9f1f3;
+            --black:       #111111;
+            --gray-dark:   #2c2c2c;
+            --gray-mid:    #6b6b6b;
+            --gray-light:  #e8e8e8;
+            --white:       #ffffff;
+            --green:       #1a7a4a;
+            --red:         #c0392b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4;
+            color: var(--black);
+            min-height: 100vh;
+        }
+
+        /* ─── Top Banner ─────────────────────────────────────── */
+        .top-banner {
+            background: var(--wine-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 6px 0;
+            font-size: 0.78em;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* ─── Header ─────────────────────────────────────────── */
+        header {
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-mark {
+            width: 46px;
+            height: 46px;
+            background: var(--wine);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4em;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: -1px;
+            flex-shrink: 0;
+        }
+
+        .logo-text h1 {
+            font-size: 1.1em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            font-size: 0.78em;
+            color: #aaa;
+            letter-spacing: 0.3px;
+        }
+
+        .header-badge {
+            background: var(--wine);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── Hero / Program Strip ───────────────────────────── */
+        .hero {
+            background: var(--wine);
+            color: var(--white);
+            padding: 28px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-left h2 {
+            font-size: 1.65em;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .hero-left p {
+            font-size: 0.95em;
+            opacity: 0.85;
+        }
+
+        .program-chip {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 10px 22px;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .program-chip .chip-label {
+            font-size: 0.72em;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            opacity: 0.8;
+            margin-bottom: 3px;
+        }
+
+        .program-chip .chip-value {
+            font-size: 1.05em;
+            font-weight: 700;
+        }
+
+        /* ─── Main Layout ────────────────────────────────────── */
+        main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 36px 40px 60px;
+        }
+
+        /* ─── Stats Row ──────────────────────────────────────── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-top: 4px solid var(--wine);
+            border-radius: 6px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--wine-faint);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4em;
+            flex-shrink: 0;
+        }
+
+        .stat-info .stat-number {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--wine);
+            line-height: 1;
+        }
+
+        .stat-info .stat-label {
+            font-size: 0.82em;
+            color: var(--gray-mid);
+            margin-top: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ─── Section ────────────────────────────────────────── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-bar {
+            width: 4px;
+            height: 26px;
+            background: var(--wine);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.25em;
+            font-weight: 700;
+            color: var(--black);
+        }
+
+        /* ─── Table Shared ───────────────────────────────────── */
+        .table-wrap {
+            background: var(--white);
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        th {
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.82em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        td {
+            padding: 13px 18px;
+            border-bottom: 1px solid var(--gray-light);
+            font-size: 0.93em;
+        }
+
+        tbody tr:last-child td { border-bottom: none; }
+
+        tbody tr:hover { background: var(--wine-faint); }
+
+        .passed-yes {
+            color: var(--green);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .passed-yes::before { content: '✓'; }
+
+        .passed-no {
+            color: var(--red);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .passed-no::before { content: '○'; }
+
+        .na-cell {
+            color: var(--gray-mid);
+            font-style: italic;
+        }
+
+        /* ─── Transfer Controls ──────────────────────────────── */
+        .transfer-card {
+            background: var(--white);
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            padding: 28px 32px;
+            margin-bottom: 40px;
+        }
+
+        .transfer-controls {
+            display: flex;
+            gap: 18px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        label {
+            font-size: 0.82em;
+            font-weight: 600;
+            color: var(--gray-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        select {
+            padding: 11px 14px;
+            border: 1.5px solid var(--gray-light);
+            border-radius: 5px;
+            font-size: 0.95em;
+            background: var(--white);
+            cursor: pointer;
+            color: var(--black);
+            transition: border-color 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237B1C2E' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--wine);
+            box-shadow: 0 0 0 3px rgba(123,28,46,0.1);
+        }
+
+        .btn-transfer {
+            padding: 12px 32px;
+            background: var(--wine);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-size: 0.95em;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, transform 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn-transfer:hover {
+            background: var(--wine-light);
+            transform: translateY(-1px);
+        }
+
+        .btn-transfer:active { transform: translateY(0); }
+
+        /* ─── Equivalency Section ────────────────────────────── */
+        #equivalencySection {
+            display: none;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .info-banner {
+            background: var(--wine-faint);
+            border-left: 4px solid var(--wine);
+            padding: 14px 18px;
+            border-radius: 0 5px 5px 0;
+            margin-bottom: 18px;
+            font-size: 0.9em;
+            color: var(--gray-dark);
+            line-height: 1.6;
+        }
+
+        .info-banner strong { color: var(--wine); }
+
+        /* ─── Divider ─────────────────────────────────────────── */
+        hr {
+            border: none;
+            border-top: 1px solid var(--gray-light);
+            margin: 36px 0;
+        }
+
+        /* ─── Footer ──────────────────────────────────────────── */
+        footer {
+            background: var(--black);
+            color: #888;
+            text-align: center;
+            padding: 18px 40px;
+            font-size: 0.78em;
+            letter-spacing: 0.4px;
+        }
+
+        footer strong { color: var(--wine-light); }
+
+        /* ─── Responsive ──────────────────────────────────────── */
+        @media (max-width: 768px) {
+            header { padding: 14px 20px; }
+            .hero  { padding: 22px 20px; }
+            main   { padding: 24px 20px 40px; }
+
+            .stats-row { grid-template-columns: 1fr; }
+
+            .hero-left h2 { font-size: 1.3em; }
+
+            th, td { padding: 10px 12px; }
+
+            .transfer-controls { flex-direction: column; }
+            .btn-transfer { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">Ilia State University — Academic Services Portal</div>
+
+    <header>
+        <div class="header-logo">
+            <div class="logo-mark">ISU</div>
+            <div class="logo-text">
+                <h1>Academic Transfer Planning Tool</h1>
+                <span>School of Technology &amp; Engineering · Student Self-Service</span>
+            </div>
+        </div>
+        <div class="header-badge">2025 / 2026</div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-left">
+            <h2>Transfer Equivalency Advisor</h2>
+            <p>Review your completed coursework and see how it maps to a new program.</p>
+        </div>
+        <div class="program-chip">
+            <div class="chip-label">Current Program</div>
+            <div class="chip-value">Computer Engineering</div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- ── Statistics ─────────────────────────── -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="totalCourses">0</div>
+                    <div class="stat-label">Total Courses</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="passedCourses">0</div>
+                    <div class="stat-label">Passed</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <div class="stat-number" id="inProgressCourses">0</div>
+                    <div class="stat-label">In Progress</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── My Courses ──────────────────────────── -->
+        <div class="section-header">
+            <div class="section-bar"></div>
+            <h2>My Courses</h2>
+        </div>
+
+        <div class="table-wrap">
+            <table id="coursesTable">
+                <thead>
+                    <tr>
+                        <th>Course Title</th>
+                        <th>Passed</th>
+                    </tr>
+                </thead>
+                <tbody id="coursesTableBody"></tbody>
+            </table>
+        </div>
+
+        <hr>
+
+        <!-- ── Transfer Planning ───────────────────── -->
+        <div class="section-header">
+            <div class="section-bar"></div>
+            <h2>Transfer Planning</h2>
+        </div>
+
+        <div class="transfer-card">
+            <p style="font-size:0.93em; color:var(--gray-mid); line-height:1.6;">
+                Select the program you wish to transfer into, then click <strong>Transfer</strong> to see how your
+                passed courses map to equivalent courses in the target curriculum.
+            </p>
+            <div class="transfer-controls">
+                <div class="control-group">
+                    <label for="targetProgram">Target Program</label>
+                    <select id="targetProgram">
+                        <option value="">— Select a program —</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Civil Engineering">Civil Engineering</option>
+                        <option value="Electrical and Electronics Engineering">Electrical and Electronics Engineering</option>
+                    </select>
+                </div>
+                <button class="btn-transfer" onclick="generateTransferPlan()">Transfer →</button>
+            </div>
+        </div>
+
+        <!-- ── Equivalency Section ─────────────────── -->
+        <div id="equivalencySection">
+            <div class="section-header">
+                <div class="section-bar"></div>
+                <h2>Course Equivalency Map</h2>
+            </div>
+
+            <div class="info-banner">
+                <strong>Transfer Plan for: <span id="selectedProgram"></span></strong><br>
+                Only <strong>passed courses</strong> are shown below. Courses marked <em>N/A</em> have no direct equivalent in the target program.
+            </div>
+
+            <div class="table-wrap">
+                <table id="equivalencyTable">
+                    <thead>
+                        <tr>
+                            <th>Your Course &nbsp;(Computer Engineering)</th>
+                            <th>Equivalent in Target Program</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equivalencyTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <strong>Ilia State University</strong> &nbsp;·&nbsp; Academic Transfer Planning Tool &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; May 2026
+    </footer>
+
+    <script>
+        const courses = [
+            // Fall 2022-2023
+            { name: "Basics of Physics I",                          passed: true  },
+            { name: "Calculus I",                                   passed: true  },
+            { name: "English Language Course C1-1",                 passed: true  },
+            { name: "Introduction to Modern Thought I",             passed: true  },
+            { name: "Introduction to Programming",                  passed: true  },
+
+            // Spring 2022-2023
+            { name: "Basics of Physics II",                         passed: true  },
+            { name: "Calculus II",                                  passed: true  },
+            { name: "English Language Course C1-2",                 passed: true  },
+            { name: "Object Oriented Programming",                  passed: true  },
+
+            // Fall 2023-2024
+            { name: "Calculus III",                                 passed: true  },
+            { name: "Circuit Analysis I",                           passed: true  },
+            { name: "Computer Organization",                        passed: true  },
+            { name: "Introduction to Linear Algebra",               passed: true  },
+            { name: "Mathematical Foundation of Computing",         passed: true  },
+
+            // Spring 2023-2024
+            { name: "Algorithms and Data Structures",               passed: true  },
+            { name: "Circuit Analysis II",                          passed: true  },
+            { name: "Computational and Statistical Methods",        passed: true  },
+            { name: "Computer and Data Networks",                   passed: true  },
+            { name: "Principles of Numerical Methods",              passed: true  },
+
+            // Fall 2024-2025
+            { name: "Academic Techniques",                          passed: true  },
+            { name: "Digital Circuits",                             passed: true  },
+            { name: "Embedded Systems",                             passed: true  },
+            { name: "Introduction to Operating Systems",            passed: true  },
+            { name: "Signals and Systems",                          passed: true  },
+
+            // Spring 2024-2025
+            { name: "Architecture and Programming of Microprocessors", passed: true },
+            { name: "Basics of Entrepreneurship",                   passed: true  },
+            { name: "Drones",                                       passed: true  },
+            { name: "System Programming",                           passed: true  },
+            { name: "Web Programming",                              passed: true  },
+
+            // Fall 2025-2026
+            { name: "IT Project Management",                        passed: true  },
+            { name: "Introduction to Computational Linguistics",    passed: true  },
+            { name: "Introduction to Cybersecurity",                passed: true  },
+            { name: "Introduction to General Chemistry (Including Lab)", passed: true },
+            { name: "Senior Design Project A",                      passed: true  },
+
+            // Spring 2025-2026 (in progress)
+            { name: "Senior Design Project B",                      passed: false },
+            { name: "Databases and Information Systems",            passed: false },
+            { name: "Hardware Design and Prototyping",              passed: false },
+            { name: "Introduction to Artificial Intelligence",      passed: false },
+
+            // 5 additional CE courses (marked passed)
+            { name: "Programming Languages",                        passed: true  },
+            { name: "Introduction to Machine Learning",             passed: true  },
+            { name: "Mobile Applications Development",              passed: true  },
+            { name: "Feedback Control Systems",                     passed: true  },
+            { name: "Advanced Algorithms and Data Structures",      passed: true  },
+        ];
+
+        const equivalencyMaps = {
+            "Computer Science": {
+                "Basics of Physics I":                              "Basics of Physics I (Including Lab)",
+                "Calculus I":                                       "Calculus I",
+                "English Language Course C1-1":                     "English Language Course C1-1",
+                "Introduction to Modern Thought I":                 "Introduction to Modern Thought I",
+                "Introduction to Programming":                      "Introduction to Programming",
+                "Basics of Physics II":                             "N/A",
+                "Calculus II":                                      "Calculus II",
+                "English Language Course C1-2":                     "English Language Course C1-2",
+                "Object Oriented Programming":                      "Object Oriented Programming",
+                "Calculus III":                                     "Calculus III",
+                "Circuit Analysis I":                               "N/A",
+                "Computer Organization":                            "Computer Organization",
+                "Introduction to Linear Algebra":                   "Introduction to Linear Algebra",
+                "Mathematical Foundation of Computing":             "Mathematical Foundation of Computing",
+                "Algorithms and Data Structures":                   "Algorithms and Data Structures",
+                "Circuit Analysis II":                              "N/A",
+                "Computational and Statistical Methods":            "Computational and Statistical Methods",
+                "Computer and Data Networks":                       "Computer and Data Networks",
+                "Principles of Numerical Methods":                  "Principles of Numerical Methods",
+                "Academic Techniques":                              "Academic Techniques",
+                "Digital Circuits":                                 "N/A",
+                "Embedded Systems":                                 "N/A",
+                "Introduction to Operating Systems":                "Introduction to Operating Systems",
+                "Signals and Systems":                              "N/A",
+                "Architecture and Programming of Microprocessors":  "N/A",
+                "Basics of Entrepreneurship":                       "N/A",
+                "Drones":                                           "Drones",
+                "System Programming":                               "N/A",
+                "Web Programming":                                  "Web Programming",
+                "IT Project Management":                            "IT Project Management",
+                "Introduction to Computational Linguistics":        "Introduction to Computational Linguistics",
+                "Introduction to Cybersecurity":                    "Introduction to Cybersecurity",
+                "Introduction to General Chemistry (Including Lab)":"Introduction to General Chemistry (Including Lab)",
+                "Senior Design Project A":                          "Senior Design Project (Semester 1)",
+                "Programming Languages":                            "Programming Languages",
+                "Introduction to Machine Learning":                 "Introduction to Machine Learning",
+                "Mobile Applications Development":                  "Mobile Applications Development",
+                "Feedback Control Systems":                         "N/A",
+                "Advanced Algorithms and Data Structures":          "N/A",
+            },
+            "Civil Engineering": {
+                "Basics of Physics I":                              "Basics of Physics I",
+                "Calculus I":                                       "Calculus I",
+                "English Language Course C1-1":                     "English Language Course C1-1",
+                "Introduction to Modern Thought I":                 "Introduction to Modern Thought I",
+                "Introduction to Programming":                      "Introduction to Programming",
+                "Basics of Physics II":                             "Basics of Physics II",
+                "Calculus II":                                      "Calculus II",
+                "English Language Course C1-2":                     "English Language Course C1-2",
+                "Object Oriented Programming":                      "N/A",
+                "Calculus III":                                     "Calculus III",
+                "Circuit Analysis I":                               "N/A",
+                "Computer Organization":                            "N/A",
+                "Introduction to Linear Algebra":                   "Introduction to Linear Algebra",
+                "Mathematical Foundation of Computing":             "N/A",
+                "Algorithms and Data Structures":                   "N/A",
+                "Circuit Analysis II":                              "N/A",
+                "Computational and Statistical Methods":            "Computational and Statistical Methods",
+                "Computer and Data Networks":                       "N/A",
+                "Principles of Numerical Methods":                  "Principles of Numerical Methods",
+                "Academic Techniques":                              "Academic Techniques",
+                "Digital Circuits":                                 "N/A",
+                "Embedded Systems":                                 "N/A",
+                "Introduction to Operating Systems":                "N/A",
+                "Signals and Systems":                              "N/A",
+                "Architecture and Programming of Microprocessors":  "N/A",
+                "Basics of Entrepreneurship":                       "N/A",
+                "Drones":                                           "N/A",
+                "System Programming":                               "N/A",
+                "Web Programming":                                  "N/A",
+                "IT Project Management":                            "IT Project Management",
+                "Introduction to Computational Linguistics":        "N/A",
+                "Introduction to Cybersecurity":                    "N/A",
+                "Introduction to General Chemistry (Including Lab)":"Introduction to General Chemistry (Including Lab)",
+                "Senior Design Project A":                          "Senior Design Project (Semester 1)",
+                "Programming Languages":                            "N/A",
+                "Introduction to Machine Learning":                 "N/A",
+                "Mobile Applications Development":                  "N/A",
+                "Feedback Control Systems":                         "N/A",
+                "Advanced Algorithms and Data Structures":          "N/A",
+            },
+            "Electrical and Electronics Engineering": {
+                "Basics of Physics I":                              "Basics of Physics I (Including Lab)",
+                "Calculus I":                                       "Calculus I",
+                "English Language Course C1-1":                     "English Language Course C1-1",
+                "Introduction to Modern Thought I":                 "Introduction to Modern Thought I",
+                "Introduction to Programming":                      "Introduction to Programming",
+                "Basics of Physics II":                             "Basics of Physics II",
+                "Calculus II":                                      "Calculus II",
+                "English Language Course C1-2":                     "English Language Course C1-2",
+                "Object Oriented Programming":                      "N/A",
+                "Calculus III":                                     "Calculus III",
+                "Circuit Analysis I":                               "Circuit Analysis I",
+                "Computer Organization":                            "N/A",
+                "Introduction to Linear Algebra":                   "Introduction to Linear Algebra",
+                "Mathematical Foundation of Computing":             "N/A",
+                "Algorithms and Data Structures":                   "N/A",
+                "Circuit Analysis II":                              "Circuit Analysis II",
+                "Computational and Statistical Methods":            "Computational and Statistical Methods",
+                "Computer and Data Networks":                       "N/A",
+                "Principles of Numerical Methods":                  "Principles of Numerical Methods",
+                "Academic Techniques":                              "Academic Techniques",
+                "Digital Circuits":                                 "N/A",
+                "Embedded Systems":                                 "N/A",
+                "Introduction to Operating Systems":                "N/A",
+                "Signals and Systems":                              "Signals and Systems",
+                "Architecture and Programming of Microprocessors":  "N/A",
+                "Basics of Entrepreneurship":                       "N/A",
+                "Drones":                                           "Drones",
+                "System Programming":                               "N/A",
+                "Web Programming":                                  "N/A",
+                "IT Project Management":                            "N/A",
+                "Introduction to Computational Linguistics":        "N/A",
+                "Introduction to Cybersecurity":                    "N/A",
+                "Introduction to General Chemistry (Including Lab)":"Introduction to General Chemistry (Including Lab)",
+                "Senior Design Project A":                          "Senior Design Project Conception",
+                "Programming Languages":                            "N/A",
+                "Introduction to Machine Learning":                 "N/A",
+                "Mobile Applications Development":                  "N/A",
+                "Feedback Control Systems":                         "Feedback Control Systems",
+                "Advanced Algorithms and Data Structures":          "N/A",
+            }
+        };
+
+        function populateCoursesTable() {
+            const tbody = document.getElementById('coursesTableBody');
+            tbody.innerHTML = '';
+            let passed = 0, inProgress = 0;
+
+            courses.forEach(c => {
+                const row = document.createElement('tr');
+                if (c.passed) passed++; else inProgress++;
+                row.innerHTML = `
+                    <td>${c.name}</td>
+                    <td><span class="${c.passed ? 'passed-yes' : 'passed-no'}">${c.passed ? 'Yes' : 'No'}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('totalCourses').textContent     = courses.length;
+            document.getElementById('passedCourses').textContent    = passed;
+            document.getElementById('inProgressCourses').textContent = inProgress;
+        }
+
+        function generateTransferPlan() {
+            const target = document.getElementById('targetProgram').value;
+            if (!target) { alert('Please select a target program first.'); return; }
+
+            const map   = equivalencyMaps[target];
+            const tbody = document.getElementById('equivalencyTableBody');
+            tbody.innerHTML = '';
+
+            courses.filter(c => c.passed).forEach(c => {
+                const eq  = map[c.name] || 'N/A';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${c.name}</td>
+                    <td class="${eq === 'N/A' ? 'na-cell' : ''}">${eq}</td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('selectedProgram').textContent = target;
+
+            const sec = document.getElementById('equivalencySection');
+            sec.style.display = 'block';
+            sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        window.addEventListener('DOMContentLoaded', populateCoursesTable);
+    </script>
+</body>
+</html>
